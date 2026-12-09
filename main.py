@@ -361,26 +361,6 @@ def getAllMatchUpsWithFixedSize(programs, n):
             yield matchUp + [program]
 
 
-@app.get("/randomGame", response_class=JSONResponse)
-def randomGame():
-    mu = getRandomMatchUp()
-
-    if mu is None: return {"names": [], "moves-list": [],  "boards-list": [], "ending": [], "winners": [], "value": "Not enou players"}
-
-    names = [os.path.basename(f).removesuffix(".py") for f in mu]
-
-    boardList = []
-    movesList = []
-    for gs in game(mu):
-        if gs[0]:
-            _, ending, winners, value = gs
-            return {"names": names, "moves-list": movesList,  "boards-list": boardList, "ending": ending, "winners": winners, "value": value}
-        else:
-            _, moves, board,  _ = gs
-            boardList.append(copy.deepcopy(board))
-            movesList.append(moves)
-    return {"names": names, "moves-list": movesList,  "boards-list": boardList, "ending": -1, "winner": -1, "value": "unknown error"}
-
 musToRun = []
 
 class TournamentThread(threading.Thread):
@@ -406,6 +386,29 @@ class TournamentThread(threading.Thread):
 class pwWrapper(BaseModel):
     pw: str
 
+
+@app.post("/randomGame", response_class=JSONResponse)
+def randomGame(wrapper: pwWrapper):
+    if wrapper.pw != adminPW:
+        return {"ok": False, "error": "Invalid password"}
+
+    mu = getRandomMatchUp()
+
+    if mu is None: return {"names": [], "moves-list": [],  "boards-list": [], "ending": [], "winners": [], "value": "Not enou players"}
+
+    names = [os.path.basename(f).removesuffix(".py") for f in mu]
+
+    boardList = []
+    movesList = []
+    for gs in game(mu):
+        if gs[0]:
+            _, ending, winners, value = gs
+            return {"names": names, "moves-list": movesList,  "boards-list": boardList, "ending": ending, "winners": winners, "value": value}
+        else:
+            _, moves, board,  _ = gs
+            boardList.append(copy.deepcopy(board))
+            movesList.append(moves)
+    return {"names": names, "moves-list": movesList,  "boards-list": boardList, "ending": -1, "winner": -1, "value": "unknown error"}
 
 @app.post("/start-tournament", response_class=JSONResponse)
 async def startTournament(wrapper: pwWrapper):

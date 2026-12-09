@@ -26,6 +26,12 @@
 <body>
 <h1>Mini Mathaton</h1>
 <h2>Random Game Display</h2>
+<form id="login" action="javascript:enterPW()"><div>
+    <h3 style="margin-top: 0">Enter the admin password to log in.</h3>
+    <input name="pw" id="pw-input" placeholder="password" required="required" type="password">
+    <input type="submit" value="Enter">
+</div></form>
+<div id="board" hidden="hidden">
 <h3 style="text-align: center; margin-bottom: 0">
     <span id = "player0" style="color: red"></span> vs
     <span id = "player1" style="color: blue"></span> vs
@@ -34,20 +40,26 @@
 </h3>
 <canvas id="cv" width="1000" height="1000" style="width: 100%"></canvas>
 <h4><label> Speed<input name="speed" id = "speed" type="range" min="0" max="100"></label></h4>
-
+</div>
 <br><a href='/'><button>Return to start page</button></a>
 <script>
+const validationUrl = "/validatePW"
 const url = "/randomGame";
 const canvas = document.getElementById("cv")
 const ctx = canvas.getContext("2d");
 const speed = document.getElementById("speed")
+let pw = ""
+
+function post(url, body){
+    return fetch(url, {method: "POST",headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+}
 
 const TileSize = 61
 const TileRadius = TileSize/2
 
 async function getGame() {
     try {
-        const response = await fetch(url);
+        const response = await post(url, {"pw":pw});
         if (!response.ok) {
             throw new Error(`Response status: ${response.status}`);
         }
@@ -87,7 +99,7 @@ function drawMove(m,n,i){
 
 }
 
-async function mainLoop(){
+async function mainloop(){
 while (true) {
     let game = await getGame();
 
@@ -141,5 +153,29 @@ while (true) {
     await sleep(2000);
 }}
 
-window.addEventListener('load', mainLoop)
+async function enterPW(){
+    const pwinput = document.getElementById("pw-input");
+    pw = pwinput.value;
+    pwinput.value = "";
+    let pwCorrect = false;
+
+    try {
+        const response = await post(validationUrl,{"pw":pw});
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
+
+        pwCorrect = (await response.json());
+    } catch (error) {
+        console.error(error.message);
+    }
+
+    if (pwCorrect===true){
+        document.getElementById("login").hidden = true;
+        document.getElementById("board").hidden = false;
+        mainloop()
+    } else {
+        alert("Wrong password")
+    }
+}
 </script>
