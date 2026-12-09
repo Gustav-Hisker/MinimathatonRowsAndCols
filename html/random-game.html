@@ -42,10 +42,8 @@ const canvas = document.getElementById("cv")
 const ctx = canvas.getContext("2d");
 const speed = document.getElementById("speed")
 
-const TileSize = 123
+const TileSize = 61
 const TileRadius = TileSize/2
-const PlayerRadius = TileSize/3
-
 
 async function getGame() {
     try {
@@ -71,10 +69,10 @@ function sleep(ms) {
 }
 
 function drawBoard(board){
-    for (let i = 0; i < 8; i++) {
-        for (let j = 0; j < 8; j++) {
+    for (let i = 0; i < 16; i++) {
+        for (let j = 0; j < 16; j++) {
             ctx.fillStyle = ["#eeeeee","red","blue","green","gold"][board[i][j]]
-            ctx.fillRect(500 + j*TileSize - 8*TileRadius + 10, 500 + i*TileSize - 8*TileRadius  + 10, TileSize - 20, TileSize - 20)
+            ctx.fillRect(500 + j*TileSize - 16*TileRadius + 10, 500 + i*TileSize - 16*TileRadius  + 10, TileSize - 20, TileSize - 20)
         }
     }
 }
@@ -83,9 +81,9 @@ function drawMove(m,n,i){
     ctx.strokeStyle = ["red","blue","green","gold"][i]
     ctx.lineWidth = 4
     if (m == "r")
-        ctx.strokeRect(500 - 4*TileSize + 2*i, 500 + n*TileSize - 8*TileRadius + 2*i, 8*TileSize - 4*i, TileSize - 4*i)
+        ctx.strokeRect(500 - 8*TileSize + 2*i, 500 + n*TileSize - 16*TileRadius + 2*i, 16*TileSize - 4*i, TileSize - 4*i)
     else
-        ctx.strokeRect(500 + n*TileSize - 8*TileRadius + 2*i, 500 - 4*TileSize + 2*i, TileSize - 4*i, 8*TileSize - 4*i)
+        ctx.strokeRect(500 + n*TileSize - 16*TileRadius + 2*i, 500 - 8*TileSize + 2*i, TileSize - 4*i, 16*TileSize - 4*i)
 
 }
 
@@ -105,7 +103,7 @@ while (true) {
     }
 
     ctx.clearRect(0,0,1000,1000);
-    drawBoard([0,0,0,0,0,0,0,0].map(x => [0,0,0,0,0,0,0,0]))
+    drawBoard([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0].map(x => [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]))
 
     for (let i = 0; i < boardList.length; i++) {
         for (let j = 0; j < 4; j++) {

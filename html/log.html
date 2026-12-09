@@ -45,6 +45,14 @@
         <span name="row5"></span><br>
         <span name="row6"></span><br>
         <span name="row7"></span><br>
+        <span name="row8"></span><br>
+        <span name="row9"></span><br>
+        <span name="row10"></span><br>
+        <span name="row11"></span><br>
+        <span name="row12"></span><br>
+        <span name="row13"></span><br>
+        <span name="row14"></span><br>
+        <span name="row15"></span><br>
     </div>
     <h3 id="template-end"></h3>
 </div>
@@ -100,12 +108,12 @@
         const round = tr.cloneNode(true);
 
         const roundnumber = round.children.namedItem("i");
-        const rowElements = [0,1,2,3,4,5,6,7].map(j => round.children.namedItem("row"+j))
+        const rowElements = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(j => round.children.namedItem("row"+j))
 
         roundnumber.innerText += 0;
 
-        for (let j = 0; j < 8; j++){
-            for (let k = 0; k < 8; k++) {
+        for (let j = 0; j < 16; j++){
+            for (let k = 0; k < 16; k++) {
                 rowElements[j].innerHTML += "&#11036;"
             }
         }
@@ -116,15 +124,13 @@
             const round = tr.cloneNode(true);
 
             const roundnumber = round.children.namedItem("i");
-            const rowElements = [0,1,2,3,4,5,6,7].map(j => round.children.namedItem("row"+j))
+            const rowElements = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(j => round.children.namedItem("row"+j))
 
             roundnumber.innerText += i + 1;
 
             let rows = boardList[i]
 
-            console.log(rows)
-
-            for (let j = 0; j < 8; j++){
+            for (let j = 0; j < 16; j++){
                 rowElements[j].innerHTML += rows[j].map(x => ["&#11036;",
                     "&#128998;","&#128997;","&#129000;","&#129001;"
                 ][x]).join("")

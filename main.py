@@ -34,8 +34,8 @@ examplesDir = "./examples/"
 TournamentMultiplier = 5
 TEST_COUNT = 100
 
-BoardSize = 8
-MovesPerRound = 10
+BoardSize = 16
+MovesPerRound = 20
 PlayerCount = 4
 
 USE_ISOLATE = True

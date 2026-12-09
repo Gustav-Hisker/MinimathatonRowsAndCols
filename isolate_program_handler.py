@@ -8,8 +8,8 @@ See ISOLATE_INSTALL_INSTRUCTIONS.md for installation and integration.
 from __future__ import annotations
 
 # GAME SETTINGS: keep these in sync with the settings in main.py.
-BoardSize = 8
-MovesPerRound = 10
+BoardSize = 16
+MovesPerRound = 20
 PlayerCount = 4
 
 # SANDBOX SETTINGS: edit here; times are seconds, memory is KiB.
@@ -182,7 +182,7 @@ class IsolateProgramHandler:
             raise RuntimeError("Handler is closed")
         size = BoardSize
         if len(board) != size or any(len(row) != size for row in board):
-            raise ValueError(f"walls must be a {size} x {size} matrix")
+            raise ValueError(f"board must be a {size} x {size} matrix")
 
         lines = [" ".join(map(str, map(lambda c: 0 if c == 0 else ((c-1)+PlayerCount-self.i)%PlayerCount + 1, row))) for row in board]
 

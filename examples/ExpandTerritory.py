@@ -1,6 +1,6 @@
 from random import choice
 
-BoardSize = 8
+BoardSize = 16
 
 board = [[0 for _ in range(BoardSize)] for _ in range(BoardSize)]
 
