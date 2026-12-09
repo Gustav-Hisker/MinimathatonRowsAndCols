@@ -27,12 +27,12 @@
 <h1>Mini Mathaton</h1>
 <h2>Explanation of the Task</h2>
 <p>
-    There are $4$ Players including yourself. You're playing on a $8 \times 8$ board. In each turn all Players decide for either a specific row or column (e.g. $3$rd row).
+    There are $4$ Players including yourself. You're playing on a $16 \times 16$ board. In each turn all Players decide for either a specific row or column (e.g. $3$rd row).
     Then every tile they chose (every tile in their row or column) gets colored in their color except for tiles which were chosen by more than one player.
     Those tiles will not be colored.
 </p>
 <p>
-    This repeats for $10$ more rounds. In the following round the already colored tiles stay the same.
+    This repeats for $20$ more rounds. In the following round the already colored tiles stay the same.
 </p>
 <p>
     At the end of the game the winner(s) of the game are the players who have the largest connected area colored in their color.
@@ -45,7 +45,7 @@
     This means you can output using <code>print</code>.
 </p>
 <p>
-    Before each turn your program gets passed the current state of the game in the form of an $8 \times 8$ block of integers in $set{0,1,2,3,4}$
+    Before each turn your program gets passed the current state of the game in the form of an $16 \times 16$ block of integers in $\{0,1,2,3,4\}$
     seperated by spaces and newlines.
     $0$ means nobody painted there yet, $1$ to $4$ indicate the different players coloring with your color being represented by $1$.
 </p>
@@ -59,36 +59,58 @@
 </p>
 <p>
     Here is a possible interaction between <span style="color:magenta">your program</span> and <span style="color:green">the game</span> for some example game:
-    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
 
     <br><code style="color:magenta">c 5</code>
 
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">4 4 4 4 0 4 0 4</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">2 2 2 2 0 2 0 2</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">4 4 4 4 0 4 0 4 4 4 4 4 4 4 4 4</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">2 2 2 2 0 2 0 2 2 2 2 2 2 2 2 2</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
 
     <br><code style="color:magenta">r 4</code>
 
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">1 1 1 1 1 1 3 1</code>
-    <br><code style="color:green">4 4 4 4 0 4 3 4</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
-    <br><code style="color:green">2 2 2 2 0 2 3 2</code>
-    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">1 1 1 1 1 1 3 1 1 1 1 0 1 1 1 1</code>
+    <br><code style="color:green">4 4 4 4 0 4 3 4 4 4 4 4 4 4 4 4</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">2 2 2 2 0 2 3 2 2 2 2 2 2 2 2 2</code>
+    <br><code style="color:green">3 3 3 3 1 3 3 3 3 3 3 0 3 3 3 3</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0 0 0 0 0 0 0 0 0</code>
     <br>
     (There's no new $2$s and $4$s cause both chose the same move)
 
@@ -103,12 +125,11 @@ The following python code ignores the input and just moves randomly.
 The following code tries to color a row or column which has most empty spaces which would connect to tiles which are already colored with its color.
 <pre><code id = "code2"></code></pre>
 
-<h2>Live Arena</h2>
-<p>
-    <a href="/randomGameDisplay">Here</a> you can watch random games illustrated on a game board.<br>
-    <a href="/randomGameLog">Here</a> you can view logs of some random games.
-</p>
 <h2>Tournament</h2>
+<p>
+    In the tournament a game of every possible pairing is run. The winner(s) of the game are awarded 1 point.
+    We're then going to repeat this multiple times.
+</p>
 <p>
     <a href="/tournamentDisplay">Here</a> you can watch the current state of the tournament.
 </p>

@@ -264,7 +264,7 @@ def testUpload(path):
         if testSuccess:
             yield f"<script>pb.value={value}</script>", True
         else:
-            yield f"<p style='color:red'><b>Error<b> your program didn't pass the tests. But created this Error:<br><code>{value}</code></p><p>Note that these tests shouldn't be a challenge but just find potential flaws in your code. Your code is tested in $25$ random games with $25$ rounds (every input your program gets, is an input that actually could occur in the game).</p>", True
+            yield f"<p style='color:red'><b>Error<b> your program didn't pass the tests. But created this Error:<br><code>{value}</code></p><p>Note that these tests shouldn't be a challenge but just find potential flaws in your code. Your code is tested in ${TEST_COUNT}$ random games (every input your program gets, is an input that actually could occur in the game).</p>", True
             yield "<br><a href='/'><button>Return to start page</button></a></body></html>", False
             return
 
