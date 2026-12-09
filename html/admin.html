@@ -34,11 +34,20 @@
 <div id="board" hidden="hidden">
     <div><b>Start Tournament</b><button onclick="startTournament()">Start</button></div>
     <form action="javascript:createTeam()"><div>
-        <b>Create Team</b><input type="text" id="createName" placeholder="team name"><input type="submit" value="Create">
+        <b>Create Team</b><input type="text" id="createName" placeholder="team name">
+        <input type="submit" value="Create">
     </div></form>
     <form action="javascript:removeTeam()"><div>
-        <b>Remove Team</b><input type="text" id="removeName" placeholder="team name"><input type="submit" value="Remove">
+        <b>Remove Team</b><input type="text" id="removeName" placeholder="team name">
+        <input type="submit" value="Remove">
     </div></form>
+    <form action="javascript:setMultiplier()"><div>
+        <b>Set tournament multiplier</b><input type="number" id="setMultiplier" placeholder="tournament multiplier">
+        <input type="submit" value="Set Tournament Multiplier">
+    </div></form>
+    <p>
+        Tournament Multiplier: <b id="curr-mult"></b>
+    </p>
     <div>
         <b>Registered teams:</b>
         <ul id="teams"></ul>
@@ -50,6 +59,8 @@
     const startUrl = "/start-tournament"
     const createUrl = "/createTeam"
     const removeUrl = "/removeTeam"
+    const setMultUrl = "/setTournamentMultiplier"
+    const getMultUrl = "/getTournamentMultiplier"
     const teamsURL = "/teams"
     let pw = ""
 
@@ -160,6 +171,34 @@
         }
     }
 
+    async function setMultiplier(){
+        try {
+            const multInput = document.getElementById("setMultiplier");
+            const mult = parseInt(multInput.value);
+            multInput.value = "";
+            if (mult < 1 || mult > 200) return;
+
+            const response = await post(setMultUrl,{"pw":pw, "multiplier":mult});
+            if (!response.ok) {
+                throw new Error(`Response status: ${response.status}`);
+            }
+
+            let json = (await response.json());
+            console.log(json)
+            if (json.ok !== true){
+                if (json.error){
+                    alert(json.error);
+                } else {
+                    alert("Somewhere something somehow went wrong");
+                }
+            } else {
+                alert("Multiplier set to " + mult);
+            }
+        } catch (error) {
+            alert("Error creating the team:\n" + error.message);
+        }
+    }
+
     async function getTeams() {
         try {
             const response = await fetch(teamsURL);
@@ -175,8 +214,27 @@
         }
     }
 
+    async function getMult() {
+        try {
+            const response = await fetch(getMultUrl);
+            if (!response.ok) {
+                throw new Error(`Response status: ${response.status}`);
+            }
+
+            const result = (await response.json());
+            console.log(result);
+            return result;
+        } catch (error) {
+            console.error(error.message);
+        }
+    }
+
     async function mainloop(){
         const teamList = document.getElementById("teams");
+        const currMult = document.getElementById("curr-mult");
+
+        currMult.innerText = await getMult();
+
         let teamHTML = "";
 
         const teams = await getTeams();

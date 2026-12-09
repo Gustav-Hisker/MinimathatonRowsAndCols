@@ -31,7 +31,7 @@ compileTimeout = 10
 testCode = "./examples/TestBot.py"
 examplesDir = "./examples/"
 
-TournamentMultiplier = 5
+TournamentMultiplier = 50
 TEST_COUNT = 100
 
 BoardSize = 16
@@ -444,7 +444,7 @@ async def tournament():
 
 @app.get("/tournamentDisplay", response_class=HTMLResponse)
 async def tournamentDisplay():
-    with open("../MiniMathatonQuoridor/html/tournament.html") as f:
+    with open("./html/tournament.html") as f:
         return f.read()
 
 
@@ -476,7 +476,7 @@ async def validatePW(wrapper: pwWrapper):
 
 @app.get("/admin", response_class=HTMLResponse)
 async def admin():
-    with open("../MiniMathatonQuoridor/html/admin.html") as f:
+    with open("./html/admin.html") as f:
         return f.read()
 
 
@@ -502,7 +502,7 @@ class pwTeamWrapper(BaseModel):
     teamName: str
 
 @app.post("/createTeam", response_class=JSONResponse)
-async def startTournament(wrapper: pwTeamWrapper):
+async def createTeam(wrapper: pwTeamWrapper):
     if wrapper.pw != adminPW:
         return {"ok": False, "error": "Invalid password"}
     global teams
@@ -518,7 +518,7 @@ async def startTournament(wrapper: pwTeamWrapper):
 
 
 @app.post("/removeTeam", response_class=JSONResponse)
-async def startTournament(wrapper: pwTeamWrapper):
+async def removeTeam(wrapper: pwTeamWrapper):
     if wrapper.pw != adminPW:
         return {"ok": False, "error": "Invalid password"}
     global teams
@@ -528,6 +528,24 @@ async def startTournament(wrapper: pwTeamWrapper):
     saveTeams()
     deleteTeamSubmissions(wrapper.teamName)
     return {"ok": True}
+
+class pwMultWrapper(BaseModel):
+    pw: str
+    multiplier: int
+
+@app.post("/setTournamentMultiplier", response_class=JSONResponse)
+async def setTournamentMultiplier(wrapper: pwMultWrapper):
+    if wrapper.pw != adminPW:
+        return {"ok": False, "error": "Invalid password"}
+    global TournamentMultiplier
+    if not (1 <= wrapper.multiplier <= 200):
+        return {"ok": False, "error": "TournamentMultiplier as to be in [1,200]"}
+    TournamentMultiplier = wrapper.multiplier
+    return {"ok": True}
+
+@app.get("/getTournamentMultiplier", response_class=JSONResponse)
+async def getTournamentMultiplier():
+    return TournamentMultiplier
 
 @app.get("/teams", response_class=JSONResponse)
 async def getTeams():
