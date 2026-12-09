@@ -23,7 +23,7 @@ pyPath = "./python-submissions/"
 
 teamsJsonPath = "./teams.json"
 
-adminPW = "".join([random.choice(string.ascii_letters + string.digits) for _ in range(8)])
+adminPW = "".join([random.choice(string.ascii_letters + string.digits) for _ in range(16)])
 
 compileTimeout = 10
 
