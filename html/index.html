@@ -27,105 +27,80 @@
 <h1>Mini Mathaton</h1>
 <h2>Explanation of the Task</h2>
 <p>
-    Your on an $15 \times 15$ board. With you there are three other players.
-    All four players start at the middle of a different edge of te board.
-    You all want to reach the goal in the middle.
-    Each turn you can move <i>up, right, down, left</i> one block.
+    There are $4$ Players including yourself. You're playing on a $8 \times 8$ board. In each turn all Players decide for either a specific row or column (e.g. $3$rd row).
+    Then every tile they chose (every tile in their row or column) gets colored in their color except for tiles which were chosen by more than one player.
+    Those tiles will not be colored.
 </p>
 <p>
-    The catch is that another possibility for a move is to place a $4 \times 1$ wall.
-    The obvious use of this is to block your opponents from reaching the middle.
+    This repeats for $10$ more rounds. In the following round the already colored tiles stay the same.
+</p>
+<p>
+    At the end of the game the winner(s) of the game are the players who have the largest connected area colored in their color.
 </p>
 <h2>Explanation of the input and output format.</h2>
 <p>
-    All the input you get by <code>stdin</code>.
-    This means for example you can get the input with <code>cin</code> in C++ and <code>input()</code> in python.
-    The output the game requires from you can be submitted via <code>stdout</code>.
-    This means for example you can output using <code>cout</code> or <code>printf</code> in C++ and using <code>print</code> in Python.
+    All the input you'll get through <code>stdin</code>.
+    This means you can get the input via <code>input()</code>.
+    You then send back your output through <code>stdout</code>.
+    This means you can output using <code>print</code>.
 </p>
 <p>
-    Before each turn your program gets passed the current state of the game in the form of an $15 \times 15$ block of $1$s and $0$s
-    seperated by spaces and newlines
-    representing the current wall placing, where $1$ means there's a wall and $0$ means there's empty space.
-    This block is followed by a line giving you the $x$ and $y$ coordinates of all players starting with you i.e.
-    <br><code>x_you y_you x_opponent1 y_opponent1 x_opponent2 y_opponent2 x_opponent3 y_opponent3</code>
+    Before each turn your program gets passed the current state of the game in the form of an $8 \times 8$ block of integers in $set{0,1,2,3,4}$
+    seperated by spaces and newlines.
+    $0$ means nobody painted there yet, $1$ to $4$ indicate the different players coloring with your color being represented by $1$.
 </p>
 <p>
-    Then your program has to decide which move to take. It can choose from the standard movement options
-    up (<code>u</code>), down (<code>d</code>), left (<code>l</code>), right (<code>r</code>)
-    or placing a wall either vertically (<code>v x y</code> where $(x,y)$ is the position of the top point of the wall)
-    or horizontally (<code>h x y</code> where $(x,y)$ is the position of the leftmost point of the wall).
+    Then your program has to decide which move to take.
+    It can decide to choose the $n$-th row (counting from top to bottom) by outputting <code>r &lt;n&gt;</code>.
+    And it can decide to choose the $n$-th column (counting from left to right) by outputting <code>c &lt;n&gt;</code>.
 </p>
 <p>
-    <b>IMPORTANT:</b> You have to end your output with a linebreak (<code>"\n"</code>) (In Python <code>print</code> does this automatically).
+    <b>IMPORTANT:</b> You have to end your output with a linebreak (<code>"\n"</code>) (In Python <code>print</code> does this automatically so you just have to not turn this off).
 </p>
 <p>
     Here is a possible interaction between <span style="color:magenta">your program</span> and <span style="color:green">the game</span> for some example game:
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">7 0 14 7 7 14 0 8</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
+    <br><code style="color:green">0 0 0 0 0 0 0 0</code>
 
-    <br><code style="color:magenta">u</code>
+    <br><code style="color:magenta">c 5</code>
 
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 1 1 1 1 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">7 1 14 7 8 14 0 9</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">4 4 4 4 0 4 0 4</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">2 2 2 2 0 2 0 2</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
 
-    <br><code style="color:magenta">v 13 8</code>
+    <br><code style="color:magenta">r 4</code>
 
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 1 1 1 1 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 1 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 1 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 1 0</code>
-    <br><code style="color:green">0 1 0 0 0 0 0 0 0 0 0 0 0 1 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 1 1 1 1 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code>
-    <br><code style="color:green">7 1 14 8 8 14 1 9</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">1 1 1 1 1 1 3 1</code>
+    <br><code style="color:green">4 4 4 4 0 4 3 4</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br><code style="color:green">2 2 2 2 0 2 3 2</code>
+    <br><code style="color:green">0 0 0 0 1 0 3 0</code>
+    <br>
+    (There's no new $2$s and $4$s cause both chose the same move)
 
-    <br><code style="color:magenta">l</code>
+    <br><code style="color:magenta">r 3</code>
 
     <br><code>...</code>
 </p>
 <h2>Example Code</h2>
 <h3>Python</h3>
-The following python code ignores the possibility to place walls and directly go for the middle in the shortest path.
+The following python code ignores the input and just moves randomly.
 <pre><code id = "code1"></code></pre>
-The following python exceeds the previous code by checking if it will be the first one at the goal.
-If it is not going to be the first one then it checks if it can place a wall directly in front of the player who'd be faster:
+The following code tries to color a row or column which has most empty spaces which would connect to tiles which are already colored with its color.
 <pre><code id = "code2"></code></pre>
 
 <h2>Live Arena</h2>
@@ -166,7 +141,7 @@ c2 = document.getElementById("code2")
 doneTheFirst = false
 
 try {
-    fetch("/example/BFS-Bot.py").then((response) => {
+    fetch("/example/TestBot.py").then((response) => {
         if (!response.ok) {throw new Error(`Response status: ${response.status}`);}
         response.text().then((t) => {
             c1.innerHTML = t;
@@ -179,7 +154,7 @@ try {
 }
 
 try {
-    fetch("/example/TestBot.py").then((response) => {
+    fetch("/example/ExpandTerritory.py").then((response) => {
         if (!response.ok) {throw new Error(`Response status: ${response.status}`);}
         response.text().then((t) => {
             c2.innerHTML= t;
