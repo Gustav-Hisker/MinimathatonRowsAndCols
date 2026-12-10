@@ -2,6 +2,7 @@ import copy
 import json
 import os
 import random
+import ssl
 import string
 import subprocess
 import sys
@@ -557,8 +558,12 @@ if __name__ == "__main__":
     if SSL:
         uvicorn.run("main:app", host="0.0.0.0", port=int(input("Port: ")),
                     ssl_keyfile="./ssl-key.pem",
-                    ssl_certfile="./ssl-cert.pem")
+                    ssl_certfile="./ssl-cert.pem",
+                    ssl_cert_reqs=ssl.CERT_REQUIRED,
+                    ssl_ca_certs="./ssl-ca.pem")
     else:
-        uvicorn.run("main:app", host="0.0.0.0", port=int(input("Port: ")))
+        uvicorn.run("main:app", host="127.0.0.1", port=int(input("Port: ")))
 else:
     print(f"The admin password is: {adminPW}")
+    with open("./adminPW.txt", "w") as f:
+        f.write(adminPW)
